@@ -1430,9 +1430,9 @@ void CNPC_Wilson::HandlePrescheduleIdleSpeech( void )
 	{
 		SetSpeechTarget( selection.hSpeechTarget );
 #ifdef NEW_RESPONSE_SYSTEM
-		SpeakDispatchResponse( selection.concept.c_str(), selection.Response );
+		SpeakDispatchResponse( selection.rconcept.c_str(), selection.Response );
 #else
-		SpeakDispatchResponse( selection.concept.c_str(), selection.pResponse );
+		SpeakDispatchResponse( selection.rconcept.c_str(), selection.pResponse );
 #endif
 		SetNextIdleSpeechTime( gpGlobals->curtime + RandomFloat( 10,20 ) );
 	}

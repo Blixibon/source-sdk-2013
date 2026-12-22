@@ -1420,7 +1420,7 @@ bool CGravityVortexController::TryCreateRecipeNPC( const char *szClass, const ch
 		else
 		{
 			// Set the squad name of a new Xen NPC to 'xenpc_headcrab', 'xenpc_bullsquid', etc
-			char * squadname = UTIL_VarArgs( "xe%s", szClass );
+			const char * squadname = UTIL_VarArgs( "xe%s", szClass );
 			DevMsg( "Adding xenpc '%s' to squad '%s' \n", baseNPC->GetDebugName(), squadname );
 			baseNPC->SetSquadName( AllocPooledString( squadname ) );
 		}
@@ -1724,7 +1724,7 @@ bool CGravityVortexController::TryCreateComplexNPC( const char *className, bool 
 	}
 	baseNPC->m_tEzVariant = EZ_VARIANT_XEN;
 	// Set the squad name of a new Xen NPC to 'xenpc_headcrab', 'xenpc_bullsquid', etc
-	char * squadname = UTIL_VarArgs( "xe%s", className );
+	const char * squadname = UTIL_VarArgs( "xe%s", className );
 	DevMsg( "Adding xenpc '%s' to squad '%s' \n", baseNPC->GetDebugName(), squadname );
 	baseNPC->SetSquadName( AllocPooledString( squadname ) );
 

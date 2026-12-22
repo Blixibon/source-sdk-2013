@@ -1321,7 +1321,7 @@ bool CAI_Expresser::Speak( const AIConcept_t &rconcept, AI_CriteriaSet * RESTRIC
 	if ( spoke )
 	{
 		// Blixibon - Needed for BC's response system; predicted to have minimal effect on existing NPCs
-		GetSink()->PostSpeakDispatchResponse( concept, &result );
+		GetSink()->PostSpeakDispatchResponse( rconcept, &result );
 	}
 #endif
 

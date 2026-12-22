@@ -259,8 +259,8 @@ public:
 	// Use the base class activation function
 	void		Activate() { BaseClass::Activate(); }
 
-	virtual char		*GetEngineSound( void ) { return "NPC_AdvisorFlyer.FlyLoop"; }
-	virtual char		*GetScannerSoundPrefix( void ) { return "NPC_AdvisorFlyer"; }
+	virtual const char		*GetEngineSound( void ) { return "NPC_AdvisorFlyer.FlyLoop"; }
+	virtual const char		*GetScannerSoundPrefix( void ) { return "NPC_AdvisorFlyer"; }
 };
 
 void CNPC_AdvisorFlyer::Spawn( void )
@@ -1444,7 +1444,7 @@ void CNPC_Advisor::MaintainLookTargets( float flInterval )
 		}
 
 		// calc current animation head bias, movement needs to clamp accumulated with this
-		QAngle angBias;
+		QAngle angBias = vec3_angle;
 		QAngle vTargetAngles;
 
 		int iCamera = LookupAttachment( "camera" );

@@ -89,40 +89,23 @@ public:
 	virtual CSS_HL2_WeaponActClass		GetCSSWeaponActClass() { return CSSHL2_WEAPON_AR1; }
 
 #ifndef CLIENT_DLL
-	acttable_t *ActivityList( void )
+	acttable_t *ActivityList( int &iActivityCount )
 	{
 		switch (GetCSSWeaponActClass())
 		{
-			case CSSHL2_WEAPON_PISTOL:			return GetCSSActTable_Pistol();
-			case CSSHL2_WEAPON_REVOLVER:		return GetCSSActTable_Revolver();
-			case CSSHL2_WEAPON_SMG1:			return GetCSSActTable_SMG1();
-			case CSSHL2_WEAPON_SMG2:			return GetCSSActTable_SMG2();
-			case CSSHL2_WEAPON_AR1:				return GetCSSActTable_AR1();
-			case CSSHL2_WEAPON_AR2:				return GetCSSActTable_AR2();
-			case CSSHL2_WEAPON_SHOTGUN:			return GetCSSActTable_Shotgun();
-			case CSSHL2_WEAPON_SNIPER_RIFLE:	return GetCSSActTable_SniperRifle();
+			case CSSHL2_WEAPON_PISTOL:			iActivityCount = GetCSSActTableCount_Pistol();		return GetCSSActTable_Pistol();
+			case CSSHL2_WEAPON_REVOLVER:		iActivityCount = GetCSSActTableCount_Revolver();	return GetCSSActTable_Revolver();
+			case CSSHL2_WEAPON_SMG1:			iActivityCount = GetCSSActTableCount_SMG1();		return GetCSSActTable_SMG1();
+			case CSSHL2_WEAPON_SMG2:			iActivityCount = GetCSSActTableCount_SMG2();		return GetCSSActTable_SMG2();
+			case CSSHL2_WEAPON_AR1:				iActivityCount = GetCSSActTableCount_AR1();			return GetCSSActTable_AR1();
+			case CSSHL2_WEAPON_AR2:				iActivityCount = GetCSSActTableCount_AR2();			return GetCSSActTable_AR2();
+			case CSSHL2_WEAPON_SHOTGUN:			iActivityCount = GetCSSActTableCount_Shotgun();		return GetCSSActTable_Shotgun();
+			case CSSHL2_WEAPON_SNIPER_RIFLE:	iActivityCount = GetCSSActTableCount_SniperRifle();	return GetCSSActTable_SniperRifle();
 		}
 
 		// Default case
+		iActivityCount = GetCSSActTableCount_AR1();
 		return GetCSSActTable_AR1();
-	}
-
-	int ActivityListCount( void )
-	{
-		switch (GetCSSWeaponActClass())
-		{
-			case CSSHL2_WEAPON_PISTOL:			return GetCSSActTableCount_Pistol();
-			case CSSHL2_WEAPON_REVOLVER:		return GetCSSActTableCount_Revolver();
-			case CSSHL2_WEAPON_SMG1:			return GetCSSActTableCount_SMG1();
-			case CSSHL2_WEAPON_SMG2:			return GetCSSActTableCount_SMG2();
-			case CSSHL2_WEAPON_AR1:				return GetCSSActTableCount_AR1();
-			case CSSHL2_WEAPON_AR2:				return GetCSSActTableCount_AR2();
-			case CSSHL2_WEAPON_SHOTGUN:			return GetCSSActTableCount_Shotgun();
-			case CSSHL2_WEAPON_SNIPER_RIFLE:	return GetCSSActTableCount_SniperRifle();
-		}
-
-		// Default case
-		return GetCSSActTableCount_AR1();
 	}
 	
 	acttable_t *GetBackupActivityList()

@@ -7,7 +7,7 @@
 //
 //=============================================================================
 
-#ifdef SDK_SP
+#if defined(SDK_SP) && !defined(EXPANDED_STEAM)
 // Not in SP SDK
 #define ISTEAMINPUT_H
 #endif

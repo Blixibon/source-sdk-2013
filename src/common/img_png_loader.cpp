@@ -4,13 +4,111 @@
 //
 //=============================================================================//
 
+#ifdef PLATFORM_64BITS
+#define LIBSPNG 1
+#endif
+
 #include "img_png_loader.h"
+#ifdef LIBSPNG
+#include "../thirdparty/libspng/spng/spng.h"
+#else
 #include "libpng/png.h"
+#endif
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
-#ifdef PNG_LIBPNG_VER
+#ifdef SPNG_STATIC
+//
+// Read a PNG image from file into buffer as RGBA.
+//
+bool PNGtoRGBA( IFileSystem *filesystem, const char *filename, CUtlMemory< byte > &buffer, int &width, int &height )
+{
+	// Read the whole image to memory
+	CUtlBuffer fileBuffer;
+
+	if ( !filesystem->ReadFile( filename, NULL, fileBuffer ) )
+	{
+		Warning( "Failed to read PNG file (%s)\n", filename );
+		return false;
+	}
+
+	return PNGtoRGBA( fileBuffer, buffer, width, height );
+}
+
+bool PNGtoRGBA( CUtlBuffer &fileBuffer, CUtlMemory< byte > &buffer, int &width, int &height )
+{
+	int numBytes = fileBuffer.TellMaxPut();
+	if ( numBytes <= 0 || !fileBuffer.Base() )
+	{
+		Warning( "Empty or invalid PNG buffer\n" );
+		return false;
+	}
+
+	spng_ctx *ctx = spng_ctx_new( 0 );
+	if ( !ctx )
+	{
+		Warning( "Out of memory creating spng context\n" );
+		return false;
+	}
+
+	// guard against huge dimensions or decompression bombs
+	spng_set_image_limits( ctx, 16384, 16384 );
+
+	int ret = spng_set_png_buffer( ctx, fileBuffer.Base(), (size_t)numBytes );
+	if ( ret )
+	{
+		Warning( "Failed to set PNG buffer: %s\n", spng_strerror( ret ) );
+		spng_ctx_free( ctx );
+		return false;
+	}
+
+	struct spng_ihdr ihdr;
+	ret = spng_get_ihdr( ctx, &ihdr );
+	if ( ret )
+	{
+		Warning( "Failed to read PNG header: %s\n", spng_strerror( ret ) );
+		spng_ctx_free( ctx );
+		return false;
+	}
+
+	size_t outSize = 0;
+	ret = spng_decoded_image_size( ctx, SPNG_FMT_RGBA8, &outSize );
+	if ( ret )
+	{
+		Warning( "Failed to calculate decoded RGBA size: %s\n", spng_strerror( ret ) );
+		spng_ctx_free( ctx );
+		return false;
+	}
+
+	buffer.Init( 0, (int)outSize );
+	if ( !buffer.Base() )
+	{
+		Warning( "Out of memory allocating RGBA buffer\n" );
+		spng_ctx_free( ctx );
+		return false;
+	}
+
+	ret = spng_decode_image( ctx, buffer.Base(), outSize, SPNG_FMT_RGBA8, 0 );
+	if ( ret )
+	{
+		Warning( "Failed to decode PNG image: %s\n", spng_strerror( ret ) );
+		spng_ctx_free( ctx );
+		return false;
+	}
+
+	width = (int)ihdr.width;
+	height = (int)ihdr.height;
+
+	spng_ctx_free( ctx );
+	return true;
+}
+
+bool PNGSupported()
+{
+	return true;
+}
+#elif defined(PNG_LIBPNG_VER)
 void ReadPNG_CUtlBuffer( png_structp png_ptr, png_bytep data, size_t length )
 {
 	if ( !png_ptr )

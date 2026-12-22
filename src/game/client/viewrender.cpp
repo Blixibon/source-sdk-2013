@@ -2624,7 +2624,7 @@ void CViewRender::RenderView( const CViewSetup &viewRender, int nClearFlags, int
 #ifdef EZ2
 		if( g_pMaterialSystemHardwareConfig->GetDXSupportLevel() >= 70 )
 		{
-			DrawScope( view );
+			DrawScope( viewRender );
 		}
 #endif
 

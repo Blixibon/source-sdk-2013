@@ -2358,7 +2358,12 @@ bool EvaluateConditional( const char *str )
 		bNot = true;
 
 	if ( Q_stristr( str, "$DECK" ) )
+#ifdef STEAM_INPUT
+		// TODO: Reevaluate
+		return IsSteamDeck( true ) ^ bNot;
+#else
 		return IsSteamDeck() ^ bNot;
+#endif
 
 	if ( Q_stristr( str, "$X360" ) )
 		return IsX360() ^ bNot;
@@ -2377,11 +2382,6 @@ bool EvaluateConditional( const char *str )
 
 	if ( Q_stristr( str, "$POSIX" ) )
 		return IsPosix() ^ bNot;
-
-#ifdef STEAM_INPUT
-	if ( Q_stristr( str, "$DECK" ) )
-		return IsDeck() ^ bNot;
-#endif
 
 #ifdef MAPBASE
 	// Custom conditional

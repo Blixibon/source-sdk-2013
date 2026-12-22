@@ -84,7 +84,7 @@ public:
 
 #ifdef EZ2
 	// E:Z2 uses sound prefix system
-	char			*GetScannerSoundPrefix( void ) { return "NPC_MortarSynth"; }
+	const char		*GetScannerSoundPrefix( void ) { return "NPC_MortarSynth"; }
 
 	void			DangerSound( void ) { EmitSound( "NPC_MortarSynth.Danger" ); };
 #else

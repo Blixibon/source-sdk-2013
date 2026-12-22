@@ -390,24 +390,6 @@ bool g_bTextMode = false;
 
 static ConVar *g_pcv_ThreadMode = NULL;
 
-// GAMEPADUI TODO - put this somewhere better. (Madi)
-#if defined( GAMEPADUI )
-const bool IsSteamDeck()
-{
-	if ( CommandLine()->FindParm( "-nogamepadui" ) )
-		return false;
-	
-	if ( CommandLine()->FindParm( "-gamepadui" ) )
-		return true;
-
-	const char *pszSteamDeckEnv = getenv( "SteamDeck" );
-	if ( pszSteamDeckEnv && *pszSteamDeckEnv )
-		return atoi( pszSteamDeckEnv ) != 0;
-
-	return false;
-}
-#endif
-
 //-----------------------------------------------------------------------------
 // Purpose: interface for gameui to modify voice bans
 //-----------------------------------------------------------------------------

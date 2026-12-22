@@ -992,11 +992,11 @@ bool CNPC_Assassin::ShouldCloak()
 //-----------------------------------------------------------------------------
 WeaponProficiency_t CNPC_Assassin::CalcWeaponProficiency( CBaseCombatWeapon *pWeapon )
 {
-	if ( pWeapon->ClassMatches( gm_isz_class_Pistol ) )
+	if ( pWeapon->ClassMatchesDirect( "weapon_pistol" ) )
 	{
 		return WEAPON_PROFICIENCY_PERFECT;
 	}
-	else if ( pWeapon->ClassMatches( "weapon_pulsepistol" ) )
+	else if ( pWeapon->ClassMatchesDirect( "weapon_pulsepistol" ) )
 	{
 		return WEAPON_PROFICIENCY_VERY_GOOD;
 	}
@@ -1247,7 +1247,7 @@ Activity CNPC_Assassin::NPC_TranslateActivity( Activity eNewActivity )
 			}
 			else if (GetActiveWeapon())
 			{
-				WeaponClass_t iWepClass = GetActiveWeapon()->WeaponClassify();
+				WeaponClass_t iWepClass = WeaponClassify( GetActiveWeapon() );
 				switch (iWepClass)
 				{
 					case WEPCLASS_HANDGUN:		eNewActivity = ACT_ASSASSIN_FLIP_LOOP_PISTOL; break;
@@ -1270,7 +1270,7 @@ Activity CNPC_Assassin::NPC_TranslateActivity( Activity eNewActivity )
 		}
 		else if (GetActiveWeapon())
 		{
-			WeaponClass_t iWepClass = GetActiveWeapon()->WeaponClassify();
+			WeaponClass_t iWepClass = WeaponClassify( GetActiveWeapon() );
 			switch (iWepClass)
 			{
 				case WEPCLASS_HANDGUN:		eNewActivity = ACT_ASSASSIN_FLIP_PISTOL; break;
@@ -1280,7 +1280,7 @@ Activity CNPC_Assassin::NPC_TranslateActivity( Activity eNewActivity )
 			}
 		}
 	}
-	else if (!GetActiveWeapon() || GetActiveWeapon()->WeaponClassify() == WEPCLASS_HANDGUN || HasDualWeapons())
+	else if (!GetActiveWeapon() || WeaponClassify( GetActiveWeapon() ) == WEPCLASS_HANDGUN || HasDualWeapons())
 	{
 		switch (eNewActivity)
 		{

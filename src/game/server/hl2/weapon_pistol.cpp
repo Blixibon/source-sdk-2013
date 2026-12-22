@@ -741,8 +741,8 @@ public:
 	void	CreateBeamBlast( const Vector &vecOrigin );
 
 	// Allow specific unique activities for pulse pistol
-	virtual acttable_t *GetBackupActivityList() { return BaseClass::ActivityList(); }
-	virtual int				GetBackupActivityListCount() { return BaseClass::ActivityListCount(); }
+	virtual acttable_t *GetBackupActivityList() { return GetPistolActtable(); }
+	virtual int				GetBackupActivityListCount() { return GetPistolActtableCount(); }
 
 	DECLARE_ACTTABLE();
 

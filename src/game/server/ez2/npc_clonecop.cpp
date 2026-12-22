@@ -269,13 +269,13 @@ void CNPC_CloneCop::PrescheduleThink()
 			{
 				iNumWeapons++;
 
-				if (EntIsClass( m_hMyWeapons[i], gm_isz_class_Shotgun ))
+				if (FClassnameIsDirect( m_hMyWeapons[i], "weapon_shotgun" ))
 				{
 					pWeapons[WEAPONSWITCH_SHOTGUN] = m_hMyWeapons[i];
 					if (GetActiveWeapon() == m_hMyWeapons[i].Get())
 						iMyWeapon = WEAPONSWITCH_SHOTGUN;
 				}
-				else if (EntIsClass( m_hMyWeapons[i], gm_isz_class_AR2 ) || FClassnameIs( m_hMyWeapons[i], "weapon_ar2_proto" ))
+				else if (FClassnameIsDirect( m_hMyWeapons[i], "weapon_ar2" ) || FClassnameIs( m_hMyWeapons[i], "weapon_ar2_proto" ))
 				{
 					pWeapons[WEAPONSWITCH_AR2] = m_hMyWeapons[i];
 					if (GetActiveWeapon() == m_hMyWeapons[i].Get())
@@ -1028,11 +1028,11 @@ bool CNPC_CloneCop::Weapon_Switch( CBaseCombatWeapon *pWeapon, int viewmodelinde
 		EmitSound( "NPC_Combine.Zipline_MidClothing" );
 		PlayDeploySound( pWeapon );
 
-		if (EntIsClass( pWeapon, gm_isz_class_Shotgun ))
+		if (FClassnameIsDirect( pWeapon, "weapon_shotgun" ))
 		{
 			pWeapon->m_fMaxRange1 = MIN( 512, pWeapon->m_fMaxRange1 );
 		}
-		else if (EntIsClass( pWeapon, gm_isz_class_AR2 ) || FClassnameIs( pWeapon, "weapon_ar2_proto" ))
+		else if (FClassnameIsDirect( pWeapon, "weapon_ar2" ) || FClassnameIs( pWeapon, "weapon_ar2_proto" ))
 		{
 			pWeapon->m_fMinRange1 = MAX( 256, pWeapon->m_fMinRange1 );
 			pWeapon->m_fMaxRange1 = MIN( 1024, pWeapon->m_fMaxRange1 );
@@ -1057,11 +1057,11 @@ void CNPC_CloneCop::PlayDeploySound( CBaseCombatWeapon *pWeapon )
 	if (GetState() != NPC_STATE_COMBAT)
 		return;
 
-	if (EntIsClass( pWeapon, gm_isz_class_Shotgun ))
+	if (FClassnameIsDirect( pWeapon, "weapon_shotgun" ))
 	{
 		pWeapon->WeaponSound( SPECIAL1 );
 	}
-	else if (EntIsClass( pWeapon, gm_isz_class_SMG1 ))
+	else if (FClassnameIsDirect( pWeapon, "weapon_smg1" ))
 	{
 		pWeapon->WeaponSound( SPECIAL2 );
 	}

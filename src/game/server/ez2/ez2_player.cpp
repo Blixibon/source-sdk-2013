@@ -1523,7 +1523,7 @@ bool CEZ2_Player::SelectSpeechResponse( AIConcept_t concept, AI_CriteriaSet *mod
 
 		if ( result )
 		{
-			pSelection->concept = concept;
+			pSelection->rconcept = concept;
 			pSelection->hSpeechTarget = pTarget;
 			return true;
 		}

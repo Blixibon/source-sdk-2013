@@ -182,15 +182,15 @@ int CNPC_HuskPolice::SelectCombatSchedule( void )
 //-----------------------------------------------------------------------------
 WeaponProficiency_t CNPC_HuskPolice::CalcWeaponProficiency( CBaseCombatWeapon *pWeapon )
 {
-	if( pWeapon->ClassMatches( gm_isz_class_SMG1 ) )
+	if( pWeapon->ClassMatchesDirect( "weapon_smg1" ) )
 	{
 		return WEAPON_PROFICIENCY_AVERAGE;
 	}
-	else if ( pWeapon->ClassMatches( gm_isz_class_Pistol ) || pWeapon->ClassMatches( "weapon_pulsepistol" ) )
+	else if ( pWeapon->ClassMatchesDirect( "weapon_pistol" ) || pWeapon->ClassMatchesDirect( "weapon_pulsepistol" ) )
 	{
 		return WEAPON_PROFICIENCY_POOR;
 	}
-	else if (FClassnameIs( pWeapon, "weapon_smg2" ))
+	else if (FClassnameIsDirect( pWeapon, "weapon_smg2" ))
 	{
 		return WEAPON_PROFICIENCY_AVERAGE;
 	}

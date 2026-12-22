@@ -12,7 +12,7 @@ $Configuration
 {
 	$Compiler
 	{
-		$PreprocessorDefinitions		"$BASE;EXPANDED_STEAM_STATIC_LIB"
+		$PreprocessorDefinitions		"$BASE;EXPANDED_STEAM;EXPANDED_STEAM_STATIC_LIB"
 	}
 }
 

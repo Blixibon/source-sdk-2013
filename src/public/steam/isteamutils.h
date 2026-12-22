@@ -157,8 +157,8 @@ public:
 
 	// returns true if Steam itself is running in VR mode
 	virtual bool IsSteamRunningInVR() = 0;
-	
-#ifdef SDK_MP
+
+#if defined(SDK_MP) || defined(EXPANDED_STEAM)
 	// Sets the inset of the overlay notification from the corner specified by SetOverlayNotificationPosition.
 	virtual void SetOverlayNotificationInset( int nHorizontalInset, int nVerticalInset ) = 0;
 
@@ -219,7 +219,7 @@ public:
 #endif
 };
 
-#ifdef SDK_MP
+#if defined(SDK_MP) || defined(EXPANDED_STEAM)
 #define STEAMUTILS_INTERFACE_VERSION "SteamUtils010"
 
 // Global interface accessor

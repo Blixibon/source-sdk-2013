@@ -652,7 +652,7 @@ void CLocatorTarget::SetBinding( const char *pszBinding )
 			}
 
 			nOriginalToken++;
-			pchToken = nexttoken( szToken, pchToken, ';', sizeof( szToken ) );
+			pchToken = nexttoken( szToken, pchToken, ';' );
 		}
 
 		m_pulseStart = gpGlobals->curtime;

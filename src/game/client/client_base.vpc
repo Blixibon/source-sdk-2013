@@ -1298,8 +1298,12 @@ $Project
 		$Libexternal $LIBCOMMON/libcrypto [$OSXALL]
 		$Libexternal "$SRCDIR\lib\common\$CRYPTOPPDIR\libcryptopp" [$LINUXALL&&!$SOURCESDK]
 		$Lib   "libz" [$WINDOWS]
-		$Lib	"$LIBCOMMON\jpeglib"
-		$Lib	"$LIBCOMMON\libpng"
+		
+		// TODO: Stock SDK now has these in 64-bit econ, consider doing something about that
+		$Lib	"$SRCDIR\lib\common\jpeglib" [$EZ2&&($WIN32||$LINUX32)]
+		$Lib	"$SRCDIR\lib\common\libpng" [$EZ2&&($WIN32||$LINUX32)]
+		$Lib 	"$LIBCOMMON/jpeglib" [$EZ2&&($WIN64||$LINUX64)]
+		$Lib 	"$LIBCOMMON/libspng" [$EZ2&&($WIN64||$LINUX64)]
 
 		//$Libexternal	libz [$LINUXALL]
  	}

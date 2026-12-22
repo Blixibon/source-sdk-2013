@@ -47,6 +47,7 @@
 #ifdef EZ2
 #include "ez2/ez2_player.h"
 #include "npc_citizen17.h"
+#include "mapbase/GlobalStrings.h"
 #endif
 
 // memdbgon must be the last include file in a .cpp file!!!
@@ -979,19 +980,19 @@ bool CNPC_Combine::ShouldLookForBetterWeapon()
 		{
 			bool bDefer = false;
 
-			if ( EntIsClass(pWeapon, gm_isz_class_AR2) )
+			if ( FClassnameIsDirect(pWeapon, "weapon_ar2") )
 			{
 				// Content to keep this weapon forever
 				m_flNextWeaponSearchTime = OTHER_DEFER_SEARCH_TIME;
 				bDefer = true;
 			}
-			else if( EntIsClass(pWeapon, gm_isz_class_RPG) )
+			else if( FClassnameIsDirect(pWeapon, "weapon_rpg") )
 			{
 				// Content to keep this weapon forever
 				m_flNextWeaponSearchTime = OTHER_DEFER_SEARCH_TIME;
 				bDefer = true;
 			}
-			else if ( EntIsClass(pWeapon, gm_isz_class_Shotgun) )
+			else if ( FClassnameIsDirect(pWeapon, "weapon_shotgun") )
 			{
 				if (m_nSkin == COMBINE_SKIN_SHOTGUNNER)
 				{
@@ -6520,7 +6521,7 @@ void CNPC_Combine::OnAnimEventStartDeployManhack( void )
 
 	m_flNextManhackDeployTime = gpGlobals->curtime + 5.0f;
 
-	m_OutManhack.Set(m_hManhack, pManhack, this);
+	m_OutManhack.Set(m_hManhack.Get(), pManhack, this);
 }
 
 //-----------------------------------------------------------------------------

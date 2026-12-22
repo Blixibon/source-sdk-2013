@@ -38,6 +38,11 @@ $Project "fgdlib"
 	"fgdlib\fgdlib.vpc" [$WINDOWS]
 }
 
+$Project "expanded_steam"
+{
+	"expanded_steam\expanded_steam.vpc"
+}
+
 $Project "gamepadui"
 {
 	"game\gamepadui\gamepadui_hl2.vpc"		[$BUILD_GAMEPADUI && $HL2]
@@ -62,6 +67,7 @@ $Project "game_shader_generic_std"
 	"materialsystem\stdshaders\game_shader_generic_std_tf.vpc" [$TF && ($WIN64||$LINUX64)] // SDK_MP (see sdk_sp_branch.vpc)
 	"materialsystem\stdshaders\game_shader_generic_std_hl2.vpc" [$HL2 && ($WIN64||$LINUX64)] // SDK_MP (see sdk_sp_branch.vpc)
 	"materialsystem\stdshaders\game_shader_generic_std_episodic.vpc" [$EPISODIC && ($WIN64||$LINUX64)] // SDK_MP (see sdk_sp_branch.vpc)
+	"materialsystem\stdshaders\game_shader_generic_std_episodic.vpc" [$EZ2 && ($WIN64||$LINUX64)] // SDK_MP (see sdk_sp_branch.vpc)
 }
 
 $Project "glview"

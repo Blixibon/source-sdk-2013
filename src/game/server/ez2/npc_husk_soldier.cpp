@@ -910,23 +910,23 @@ bool CNPC_HuskSoldier::Crouch( void )
 //-----------------------------------------------------------------------------
 WeaponProficiency_t CNPC_HuskSoldier::CalcWeaponProficiency( CBaseCombatWeapon *pWeapon )
 {
-	if( pWeapon->ClassMatches( gm_isz_class_AR2 ) )
+	if( pWeapon->ClassMatchesDirect( "weapon_ar2" ) )
 	{
 		return WEAPON_PROFICIENCY_GOOD; // From WEAPON_PROFICIENCY_VERY_GOOD
 	}
-	else if( pWeapon->ClassMatches( gm_isz_class_Shotgun ) )
+	else if( pWeapon->ClassMatchesDirect( "weapon_shotgun" ) )
 	{
 		return WEAPON_PROFICIENCY_VERY_GOOD; // From WEAPON_PROFICIENCY_PERFECT
 	}
-	else if( pWeapon->ClassMatches( gm_isz_class_SMG1 ) )
+	else if( pWeapon->ClassMatchesDirect( "weapon_smg1" ) )
 	{
 		return WEAPON_PROFICIENCY_GOOD;
 	}
-	else if ( pWeapon->ClassMatches( gm_isz_class_Pistol ) )
+	else if ( pWeapon->ClassMatchesDirect( "weapon_pistol" ) )
 	{
 		return WEAPON_PROFICIENCY_GOOD; // From WEAPON_PROFICIENCY_VERY_GOOD
 	}
-	else if (FClassnameIs( pWeapon, "weapon_smg2" ))
+	else if ( pWeapon->ClassMatchesDirect( "weapon_smg2" ) )
 	{
 		return WEAPON_PROFICIENCY_GOOD;
 	}

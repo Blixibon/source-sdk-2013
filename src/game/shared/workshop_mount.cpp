@@ -62,11 +62,19 @@ void CWorkshopMountSystem::LoadWorkshopItems()
 
 	// These are needed for the function even though we don't use them
 	uint64 nSizeOnDisk;
+#ifdef SDK_MP
+	uint32 nTimeStamp;
+#else
 	bool bLegacyItem;
+#endif
 
 	for (int i = 0; i < nNumItems; i++)
 	{
+#ifdef SDK_MP
+		if (!steamapicontext->SteamUGC()->GetItemInstallInfo( nItemIDs[i], &nSizeOnDisk, szFolder, sizeof( szFolder ), &nTimeStamp ))
+#else
 		if (!steamapicontext->SteamUGC()->GetItemInstallInfo( nItemIDs[i], &nSizeOnDisk, szFolder, sizeof( szFolder ), &bLegacyItem ))
+#endif
 			continue;
 
 		V_snprintf( szManifestPath, sizeof( szManifestPath ), "%s%c" WORKSHOP_MANIFEST_NAME, szFolder, CORRECT_PATH_SEPARATOR );

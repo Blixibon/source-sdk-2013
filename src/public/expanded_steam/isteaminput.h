@@ -26,14 +26,14 @@
 
 //-----------------------------------------------------------------------------
 
-#ifndef ISTEAMINPUT_H // Stubs for when isteaminput.h isn't included
+//#ifndef ISTEAMINPUT_H // Stubs for when isteaminput.h isn't included
 #define STEAM_INPUT_MAX_COUNT 16
 
 typedef uint64 InputHandle_t;
 typedef uint64 InputActionSetHandle_t;
 typedef uint64 InputDigitalActionHandle_t;
 typedef uint64 InputAnalogActionHandle_t;
-#endif
+//#endif
 
 struct InputDigitalActionBind_t
 {
