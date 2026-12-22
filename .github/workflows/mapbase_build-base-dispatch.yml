@@ -18,14 +18,6 @@ on:
         options:
         - Release
         - Debug
-      branch:
-        description: 'Which Source 2013 engine branch to compile for'
-        default: 'sp'
-        required: true
-        type: choice
-        options:
-        - sp
-        - mp
       game:
         description: 'Name of the game to build (if relevant)'
         default: 'ez2'
@@ -34,26 +26,35 @@ on:
         options:
         - ez2
         - ez1
+        - episodic
+        - hl2
+        - hl2mp
+        - tf
+        - tf /hl2mp /hl2 /episodic
       project-group:
         description: 'Which group of projects to compile'
         required: true
         type: choice
         options:
-        - all
+        - everything
         - game
         - shaders
         - maptools
-      solution-name:
-        description: 'Name of the solution/makefile'
-        required: true
+      arch:
+        description: 'Which architecture to build for'
+        default: '64'
+        required: false
         type: choice
         options:
-        - everything
-        - games
-        - shaders
-        - maptools
-      build-on-linux:
-        description: 'Build on Ubuntu/Linux?'
+        - 64
+        - 32
+      build-windows:
+        description: 'Build on Windows?'
+        default: true
+        required: false
+        type: boolean
+      build-linux:
+        description: 'Build on Linux?'
         default: true
         required: false
         type: boolean
@@ -63,8 +64,8 @@ jobs:
     uses: ./.github/workflows/mapbase_build-base.yml
     with:
       configuration: '${{ github.event.inputs.configuration }}'
-      branch: '${{ github.event.inputs.branch }}'
       game: '${{ github.event.inputs.game }}'
       project-group: '${{ github.event.inputs.project-group }}'
-      solution-name: '${{ github.event.inputs.solution-name }}'
-      build-on-linux: "${{ github.event.inputs.build-on-linux == 'true' }}"
+      arch: '${{ github.event.inputs.arch }}'
+      build-windows: "${{ github.event.inputs.build-windows == 'true' }}"
+      build-linux: "${{ github.event.inputs.build-linux == 'true' }}"

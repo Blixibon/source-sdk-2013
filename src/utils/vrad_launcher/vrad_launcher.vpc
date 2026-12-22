@@ -1,0 +1,56 @@
+//-----------------------------------------------------------------------------
+//	VRAD_LAUNCHER.VPC
+//
+//	Project Script
+//-----------------------------------------------------------------------------
+
+$Macro SRCDIR		"..\.."
+$Macro OUTBINDIR	"$SRCDIR\..\game\bin"
+$Macro OUTBINNAME	"vrad"
+
+$Include "$SRCDIR\vpc_scripts\source_exe_con_base.vpc"
+
+$Configuration
+{
+	$Compiler
+	{
+		$Create/UsePrecompiledHeader		"Use Precompiled Header (/Yu)"
+		$PrecompiledHeaderFile				"$(IntDir)/vrad_launcher.pch"
+	}
+
+	$Linker [$WIN32]
+	{
+		$EnableLargeAddresses				"Support Addresses Larger Than 2 Gigabytes (/LARGEADDRESSAWARE)"
+	}
+}
+
+$Project "VRAD (Launcher)"
+{
+	$Folder	"Source Files"
+	{
+		// SP/MP branch separation (see sdk_sp_branch.vpc.vpc)
+		-$File	"$SRCDIR\public_sp\tier0\memoverride.cpp" [$WIN32||$LINUX32]
+		-$File	"$SRCDIR\public\tier0\memoverride.cpp" [$WIN64||$LINUX64]
+		
+		$File	"vrad_launcher.cpp"
+		
+		$File	"StdAfx.cpp"
+		{
+			$Configuration
+			{
+				$Compiler
+				{
+					$Create/UsePrecompiledHeader		"Create Precompiled Header (/Yc)"
+				}
+			}
+		}
+
+	}
+
+	$Folder	"Header Files"
+	{
+		$File	"$SRCDIR\public\tier1\interface.h"
+		$File	"$SRCDIR\public\ivraddll.h"
+		$File	"StdAfx.h"
+	}
+}
