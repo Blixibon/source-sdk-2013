@@ -1793,6 +1793,7 @@ void CWeaponPhysCannon::Physgun_OnPhysGunPickup( CBaseEntity *pEntity, CBasePlay
 		{
 			if( ppAIs[ i ]->Classify() == CLASS_PLAYER_ALLY_VITAL )
 			{
+				extern int g_interactionPlayerPuntedHeavyObject;
 				ppAIs[ i ]->DispatchInteraction( g_interactionPlayerPuntedHeavyObject, pEntity, pOwner );
 			}
 		}
@@ -2207,11 +2208,12 @@ void CWeaponPhysCannon::PrimaryAttack( void )
 		UTIL_PhyscannonTraceLine( start, end, pOwner, &tr );
 		if ( tr.fraction == 1 || !tr.m_pEnt || tr.m_pEnt->IsEFlagSet( EFL_NO_PHYSCANNON_INTERACTION ) )
 		{
+#ifndef CLIENT_DLL
 #ifdef HL2_EPISODIC
 			if( hl2_episodic.GetBool() )
 			{
 				// Try to find something in a very small cone. 
-				CBaseEntity *pObject = FindObjectInCone( start, forward, physcannon_punt_cone.GetFloat() );
+				CBaseEntity *pObject = FindObjectInCone( start, forward, physcannon_ball_cone.GetFloat() ); // physcannon_punt_cone
 
 				if( pObject )
 				{
@@ -2225,6 +2227,7 @@ void CWeaponPhysCannon::PrimaryAttack( void )
 					}
 				}
 			}
+#endif
 #endif
 		}
 		else
