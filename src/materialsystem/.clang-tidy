@@ -1,0 +1,9 @@
+---
+InheritParentConfig: true
+
+Checks: >
+  -bugprone-reserved-identifier
+
+ExcludeHeaderFilterRegex: '.*(\.inc|/?!.*_fxc\.h)$'
+
+...

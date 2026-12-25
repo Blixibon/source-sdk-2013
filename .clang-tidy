@@ -1,0 +1,25 @@
+---
+Checks: >
+  -*,
+  bugprone-*,
+  performance-*,
+  portability-*,
+  clang-analyzer-*,
+  -llvm-include-order,
+  -cert-err58-cpp,
+  -hicpp-signed-bitwise,
+  -bugprone-signed-bitwise,
+  -bugprone-macro-parentheses,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-narrowing-conversions,
+  -bugprone-throwing-static-initialization,
+  -bugprone-implicit-widening-of-multiplication-result,
+  -bugprone-inc-dec-in-conditions,
+  -performance-enum-size,
+  -portability-restrict-system-includes
+
+WarningsAsErrors: ''
+HeaderFilterRegex: '^(src)/.*'
+FormatStyle: none
+
+...

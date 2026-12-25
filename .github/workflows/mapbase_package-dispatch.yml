@@ -1,0 +1,23 @@
+#
+# MAPBASE SOURCE 2013 CI
+#
+# This can be used to manually build the codebase.
+#
+# See mapbase_build-base.yml for more information on how this works.
+
+name: Package Mapbase (Manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      build-code:
+        description: 'Build code?'
+        default: true
+        required: false
+        type: boolean
+
+jobs:
+  build_manual:
+    uses: ./.github/workflows/mapbase_package.yml
+    with:
+      build-code: "${{ github.event.inputs.build-code == 'true' }}"

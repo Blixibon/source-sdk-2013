@@ -1,0 +1,95 @@
+#
+# MAPBASE SOURCE 2013 CI
+#
+
+name: Lint Projects
+
+on:
+  workflow_call:
+    inputs:
+      game:
+        description: 'The name of the game to build (if relevant)'
+        default: 'episodic'
+        required: false
+        type: string
+      project-group:
+        description: 'Which group of projects to compile'
+        default: 'everything'
+        required: false
+        type: string
+      arch:
+        description: 'Which architecture to build for'
+        default: '64'
+        required: false
+        type: string
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    env:
+      build_dir: "_vpc_/sdk_everything"
+      compile_commands: "_vpc_/sdk_everything_release/compile_commands.json"
+
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        persist-credentials: false
+
+    - name: Generate compile_commands.json
+      working-directory: 'src'
+      run: |
+        # We invoke VPC manually here. (consider '/define:CLANG', if we need a Clang-specific VPC implementation later?)
+        devtools/bin/vpc /${{inputs.game}} /linux${{inputs.arch}} /ninja /define:SOURCESDK +${{inputs.project-group}} /nosrcctl /mksln "${{ env.build_dir }}"
+        
+        # From buildallprojects: Remove some unsupported clang commands.
+        sed -i 's/-fpredictive-commoning//g; s/-fvar-tracking-assignments//g' "${{ env.compile_commands }}"
+        
+        # Unique to this workflow: Strip the ccache and G++ commands.
+        sed -i 's/ccache g++-14//g' "${{ env.compile_commands }}"
+
+    # If this is a manual run, then publish the compile commands for debug purposes.
+    - name: Publish compile_commands.json
+      if: github.event_name != 'pull_request'
+      uses: actions/upload-artifact@v7
+      with:
+        name: '${{inputs.project-group}}_linux${{inputs.arch}}_compile_commands'
+        path: |
+          src/${{ env.compile_commands }}
+
+    # For manual runs, we only analyze files in the compile_commands.json.
+    - name: Set ignore paths
+      id: ignore-paths
+      working-directory: 'src'
+      run: |
+        if [[ "${{github.event_name}}" != "pull_request" ]]; then
+            ignore_paths=$(python3 -c '
+            import json, os
+            with open("${{ env.compile_commands }}") as f:
+                entries = json.load(f)
+            paths = sorted({"!" + os.path.relpath(entry["file"]) for entry in entries })
+            print("|".join(paths))
+            ')
+        else
+            ignore_paths=""
+        fi
+        
+        echo "paths=${ignore_paths//..\/..\//src/}" >> "$GITHUB_OUTPUT"
+
+    - name: Run cpp-linter
+      uses: cpp-linter/cpp-linter-action@v3
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      with:
+        verbosity: debug
+        ignore: '|${{ steps.ignore-paths.outputs.paths }}'
+        style: ''
+        tidy-checks: ''
+        database: 'src/${{ env.build_dir }}_release'
+        extensions: 'cpp'
+        strict: false
+        
+        # When called for a PR
+        pr-review: ${{ github.event_name == 'pull_request' }}
+        files-changed-only: ${{ github.event_name == 'pull_request' }}
+        lines-changed-only: ${{ github.event_name == 'pull_request' }}
