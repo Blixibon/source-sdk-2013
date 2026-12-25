@@ -61,15 +61,13 @@ jobs:
     - name: Add MSBuild to PATH
       uses: compnerd/gha-setup-vsdevenv@v7
 
-      # HACKHACK: MSBuild doesn't seem to recognize Python even when its directory is within PATH,
-      # so we currently have to make it call Python directly.
-      # This assumes %Python3_ROOT_DIR% will always be set by setup-python above.
-    - name: Implement Python workaround
+      # GHA runners only accept pwsh, not powershell
+    - name: Implement Powershell workaround
       if: contains(inputs.project-group, 'game') || contains(inputs.project-group, 'everything')
       working-directory: 'src/game/server'
       shell: bash
       run: |
-        sed -i 's/\"python/\"%Python3_ROOT_DIR%\\python/' server_base.vpc
+        sed -i 's/\"powershell/\"pwsh/' server_base.vpc
         cat server_base.vpc
 
     - name: Create project files
@@ -116,7 +114,7 @@ jobs:
     - name: Install dependencies
       run: |
         sudo apt-get update
-        sudo apt-get -y install podman python3
+        sudo apt-get -y install podman
 
     - name: Pick game
       working-directory: 'src'
