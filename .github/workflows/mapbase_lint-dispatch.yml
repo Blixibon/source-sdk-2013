@@ -1,0 +1,40 @@
+#
+# MAPBASE SOURCE 2013 CI
+#
+
+name: Lint Projects (Manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      game:
+        description: 'The name of the game to analyze (if relevant)'
+        default: 'episodic'
+        required: false
+        type: string
+      project-group:
+        description: 'Which group of projects to analyze'
+        default: 'everything'
+        required: false
+        type: choice
+        options:
+        - everything
+        - game
+        - shaders
+        - maptools
+      arch:
+        description: 'Which architecture to analyze'
+        default: '64'
+        required: false
+        type: choice
+        options:
+        - 64
+        - 32
+
+jobs:
+  lint_manual:
+    uses: ./.github/workflows/mapbase_lint.yml
+    with:
+      game: '${{ github.event.inputs.game }}'
+      project-group: '${{ github.event.inputs.project-group }}'
+      arch: '${{ github.event.inputs.arch }}'

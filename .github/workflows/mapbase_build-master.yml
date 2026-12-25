@@ -28,10 +28,11 @@ jobs:
             arch: 64
           - game: 'hl2 /episodic'
             arch: 32
-    uses: ./.github/workflows/mapbase_build-base.yml
+    uses: ./.github/workflows/mapbase_build.yml
     with:
       configuration: ${{ matrix.configuration }}
       game: ${{ matrix.game }}
       project-group: 'everything'
       arch: ${{ matrix.arch }}
       build-linux: true # Disable this if you don't want to compile for Linux
+      write-cache: true

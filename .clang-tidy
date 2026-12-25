@@ -1,0 +1,30 @@
+---
+Checks: >
+  -*,
+  bugprone-*,
+  performance-*,
+  portability-*,
+  clang-analyzer-*,
+  -llvm-include-order,
+  -cert-err58-cpp,
+  -hicpp-signed-bitwise,
+  -bugprone-signed-bitwise,
+  -bugprone-macro-parentheses,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-narrowing-conversions,
+  -bugprone-throwing-static-initialization,
+  -bugprone-implicit-widening-of-multiplication-result,
+  -bugprone-inc-dec-in-conditions,
+  -bugprone-switch-missing-default-case,
+  -bugprone-unhandled-code-paths,
+  -bugprone-reserved-identifier,
+  -bbugprone-branch-clone,
+  -performance-enum-size,
+  -portability-restrict-system-includes,
+  -clang-analyzer-deadcode.*
+
+WarningsAsErrors: ''
+HeaderFilterRegex: '.*'
+FormatStyle: none
+
+...

@@ -56,10 +56,15 @@ on:
         default: true
         required: false
         type: boolean
+      write-cache:
+        description: 'Write to cache?'
+        default: true
+        required: false
+        type: boolean
 
 jobs:
   build_manual:
-    uses: ./.github/workflows/mapbase_build-base.yml
+    uses: ./.github/workflows/mapbase_build.yml
     with:
       configuration: '${{ github.event.inputs.configuration }}'
       game: '${{ github.event.inputs.game }}'
@@ -67,3 +72,4 @@ jobs:
       arch: '${{ github.event.inputs.arch }}'
       build-windows: "${{ github.event.inputs.build-windows == 'true' }}"
       build-linux: "${{ github.event.inputs.build-linux == 'true' }}"
+      write-cache: "${{ github.event.inputs.write-cache == 'true' }}"

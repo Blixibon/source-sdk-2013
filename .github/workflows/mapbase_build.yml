@@ -45,6 +45,11 @@ on:
         default: true
         required: false
         type: boolean
+      write-cache:
+        description: 'Write to cache?'
+        default: false
+        required: false
+        type: boolean
 
 jobs:
   build_windows:
@@ -54,6 +59,8 @@ jobs:
 
     steps:
     - uses: actions/checkout@v7
+      with:
+        persist-credentials: false
 
     - name: Add MSBuild to PATH
       uses: compnerd/gha-setup-vsdevenv@v7
@@ -108,11 +115,27 @@ jobs:
 
     steps:
     - uses: actions/checkout@v7
+      with:
+        persist-credentials: false
+
+    - name: Restore ccache
+      uses: actions/cache/restore@v6
+      with:
+        path: ~/.ccache
+        key: ccache-linux${{ inputs.arch }}-${{ inputs.configuration }}-${{inputs.project-group}}-${{ github.sha }}
+        restore-keys: |
+          ccache-linux${{ inputs.arch }}-${{ inputs.configuration }}-${{inputs.project-group}}
+          ccache-linux${{ inputs.arch }}-${{ inputs.configuration }}-everything
+          ccache-linux${{ inputs.arch }}-${{ inputs.configuration }}
 
     - name: Install dependencies
       run: |
         sudo apt-get update
-        sudo apt-get -y install podman
+        sudo apt-get -y install podman ccache
+        ccache --set-config=max_size=1G
+        ccache --set-config=sloppiness=pch_defines,time_macros,include_file_mtime,include_file_ctime
+        ccache --set-config compiler_check=content
+        ccache --zero-stats
 
     - name: Pick game
       working-directory: 'src'
@@ -134,7 +157,16 @@ jobs:
 
     - name: Build
       working-directory: 'src'
-      run: ./buildgameprojects ${config,,}
+      run: |
+        ./buildgameprojects ${config,,}
+        ccache -s
+
+    - name: Save ccache
+      if: success() && github.event_name != 'pull_request' && inputs.write-cache
+      uses: actions/cache/save@v6
+      with:
+        path: ~/.ccache
+        key: ccache-linux${{ inputs.arch }}-${{ inputs.configuration }}-${{inputs.project-group}}-${{ github.sha }}
 
       # --------------------------------------------------------------------
 

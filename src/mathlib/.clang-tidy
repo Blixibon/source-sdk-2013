@@ -1,0 +1,9 @@
+---
+InheritParentConfig: true
+
+Checks: >
+  -clang-analyzer-security.ArrayBound, # Gets confused by QAngle subscript access
+  -clang-analyzer-core.uninitialized.Assign,
+  -bugprone-float-loop-counter,
+
+...
